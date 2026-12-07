@@ -495,13 +495,28 @@ h1 em, h2 em { color: inherit; font-style: normal; }
 }
 
 .recipe-story { margin: clamp(24px, 4vh, 44px) 0 0; }
-.recipe-story > div { display: grid; grid-template-columns: minmax(170px, .32fr) 1fr; gap: 26px; align-items: baseline; padding: clamp(17px, 2.7vh, 30px) 24px; border-top: 1px solid var(--border); }
+.recipe-story > div { display: grid; grid-template-columns: minmax(200px, .35fr) 1fr; gap: 26px; align-items: baseline; padding: clamp(17px, 2.7vh, 30px) 24px; border-top: 1px solid var(--border); }
 .recipe-story dt { font-weight: 700; color: var(--primary); font-size: clamp(20px, 1.8vw, 30px); }
+.recipe-story dt small { display: block; margin-top: 4px; font-size: clamp(15px, 1.15vw, 20px); font-weight: 500; line-height: 1.3; color: var(--ink-soft); }
 .recipe-story dd { margin: 0; font-size: clamp(20px, 1.7vw, 28px); line-height: 1.4; }
 .recipe-story > div:last-child { border-top: 3px solid var(--primary); background: var(--secondary); }
 .conference-contact a { width: fit-content; font-size: clamp(26px, 3vw, 48px); font-weight: 600; text-decoration: underline; text-underline-offset: .14em; }
 @media (max-width: 720px) {
   .recipe-story > div { grid-template-columns: 1fr; gap: 6px; padding: 16px 12px; }
+}
+
+.closing-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(32px, 7vw, 120px); margin-top: clamp(20px, 3vh, 36px); }
+.closing-conversation > p { max-width: 34em; margin: 0 0 .65em; color: var(--foreground); font-size: clamp(19px, 1.85vw, 30px); line-height: 1.4; }
+.closing-slide .conference-contact { gap: 2px; margin-top: 20px; padding-top: 18px; border-top: 2px solid var(--primary); }
+.conference-contact strong { font-size: clamp(21px, 2vw, 32px); }
+.conference-contact span { font-size: clamp(16px, 1.3vw, 22px); }
+.closing-slide .conference-contact a { margin-top: 5px; font-size: clamp(24px, 2.3vw, 36px); }
+.contact-qr { margin: 0; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: white; text-align: center; }
+.contact-qr img { display: block; width: clamp(170px, 16vw, 250px); height: auto; }
+.contact-qr figcaption { margin-top: 4px; color: var(--primary); font-size: clamp(16px, 1.3vw, 22px); font-weight: 650; }
+@media (max-width: 720px) {
+  .closing-layout { grid-template-columns: 1fr; gap: 24px; }
+  .contact-qr { justify-self: start; }
 }
 
 .nav-controls button:not(.notes-toggle) {display:grid; place-items:center; border:1px solid var(--gray); font-size:21px; background:white;}
@@ -661,20 +676,23 @@ button:focus-visible, a:focus-visible {outline:3px solid var(--maroon);outline-o
 <p class="conference-takeaway">Students carry the same idea from the product brief through the system plan and into a working product.</p></article>
 
 <article class="slide recipe-slide" data-section="The recipe tool" hidden="hidden"><div class="eyebrow">
-<span class="eyebrow-line"></span><b>07</b>A project at MTECH</div>
+<span class="eyebrow-line"></span><b>07</b>The core courses in practice</div>
 <h2 class="one-line-title">Could we build our own recipe tool?</h2>
 <dl class="recipe-story">
 <div>
-<dt>The subscription</dt>
-<dd>I noticed we were paying for a tool to manage recipes for our catering team.</dd>
+<dt>The problem<small>Product Thinking and Planning</small>
+</dt>
+<dd>I noticed we were paying for a recipe tool. Our catering team needed a way to keep recipes organized and find them when cooking.</dd>
 </div>
 <div>
-<dt>The experiment</dt>
-<dd>It felt like a low-stakes place to try building our own. I built a recipe manager with the same tools we plan to teach our students.</dd>
+<dt>The idea<small>Software Systems and Architecture</small>
+</dt>
+<dd>This felt like a low-stakes place to build our own. I planned what each recipe would contain and how staff would find it in our directory.</dd>
 </div>
 <div>
-<dt>The payoff</dt>
-<dd>Our catering team can manage its recipes in-house, and the college saves money on the subscription.</dd>
+<dt>The solution<small>Software Development with AI</small>
+</dt>
+<dd>I built a recipe manager with the same tools we plan to teach our students. Catering can manage recipes in-house, and the college saves money on the subscription.</dd>
 </div>
 </dl></article>
 
@@ -747,9 +765,17 @@ button:focus-visible, a:focus-visible {outline:3px solid var(--maroon);outline-o
 
 <article class="slide closing-slide" data-section="Contact" hidden="hidden"><div class="eyebrow">
 <span class="eyebrow-line"></span><b>10</b>Let’s connect</div>
-<h2>Alan Barth</h2>
-<p class="lead">Associate Vice President, Mountainland Technical College</p>
-<div class="conference-contact"><a href="mailto:abarth@mtec.edu">abarth@mtec.edu</a></div></article>
+<h2>What could your students build?</h2>
+<div class="closing-layout">
+<div class="closing-conversation">
+<p>Our recipe tool started with a subscription. What’s one small problem in your classroom, lab, or shop that your students could solve?</p>
+<p>I’d love to hear who they’d build it for and how they’d know it worked.</p>
+<div class="conference-contact">
+<strong>Alan Barth</strong><span>Associate Vice President, Mountainland Technical College</span><a href="mailto:abarth@mtec.edu">abarth@mtec.edu</a>
+</div>
+</div>
+<figure class="contact-qr"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMyAzMyIgd2lkdGg9IjMzIiBoZWlnaHQ9IjMzIiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPjxyZWN0IHdpZHRoPSIzMyIgaGVpZ2h0PSIzMyIgZmlsbD0id2hpdGUiLz48cGF0aCBmaWxsPSIjMTUxNTE1IiBkPSJNNCA0aDF2MWgtMXogTTUgNGgxdjFoLTF6IE02IDRoMXYxaC0xeiBNNyA0aDF2MWgtMXogTTggNGgxdjFoLTF6IE05IDRoMXYxaC0xeiBNMTAgNGgxdjFoLTF6IE0xNCA0aDF2MWgtMXogTTE1IDRoMXYxaC0xeiBNMTYgNGgxdjFoLTF6IE0yMCA0aDF2MWgtMXogTTIyIDRoMXYxaC0xeiBNMjMgNGgxdjFoLTF6IE0yNCA0aDF2MWgtMXogTTI1IDRoMXYxaC0xeiBNMjYgNGgxdjFoLTF6IE0yNyA0aDF2MWgtMXogTTI4IDRoMXYxaC0xeiBNNCA1aDF2MWgtMXogTTEwIDVoMXYxaC0xeiBNMTYgNWgxdjFoLTF6IE0xNyA1aDF2MWgtMXogTTE5IDVoMXYxaC0xeiBNMjAgNWgxdjFoLTF6IE0yMiA1aDF2MWgtMXogTTI4IDVoMXYxaC0xeiBNNCA2aDF2MWgtMXogTTYgNmgxdjFoLTF6IE03IDZoMXYxaC0xeiBNOCA2aDF2MWgtMXogTTEwIDZoMXYxaC0xeiBNMTIgNmgxdjFoLTF6IE0xMyA2aDF2MWgtMXogTTE2IDZoMXYxaC0xeiBNMTggNmgxdjFoLTF6IE0xOSA2aDF2MWgtMXogTTIwIDZoMXYxaC0xeiBNMjIgNmgxdjFoLTF6IE0yNCA2aDF2MWgtMXogTTI1IDZoMXYxaC0xeiBNMjYgNmgxdjFoLTF6IE0yOCA2aDF2MWgtMXogTTQgN2gxdjFoLTF6IE02IDdoMXYxaC0xeiBNNyA3aDF2MWgtMXogTTggN2gxdjFoLTF6IE0xMCA3aDF2MWgtMXogTTEyIDdoMXYxaC0xeiBNMTQgN2gxdjFoLTF6IE0xNiA3aDF2MWgtMXogTTE3IDdoMXYxaC0xeiBNMTkgN2gxdjFoLTF6IE0yMiA3aDF2MWgtMXogTTI0IDdoMXYxaC0xeiBNMjUgN2gxdjFoLTF6IE0yNiA3aDF2MWgtMXogTTI4IDdoMXYxaC0xeiBNNCA4aDF2MWgtMXogTTYgOGgxdjFoLTF6IE03IDhoMXYxaC0xeiBNOCA4aDF2MWgtMXogTTEwIDhoMXYxaC0xeiBNMTIgOGgxdjFoLTF6IE0xMyA4aDF2MWgtMXogTTE0IDhoMXYxaC0xeiBNMTcgOGgxdjFoLTF6IE0yMCA4aDF2MWgtMXogTTIyIDhoMXYxaC0xeiBNMjQgOGgxdjFoLTF6IE0yNSA4aDF2MWgtMXogTTI2IDhoMXYxaC0xeiBNMjggOGgxdjFoLTF6IE00IDloMXYxaC0xeiBNMTAgOWgxdjFoLTF6IE0xMiA5aDF2MWgtMXogTTEzIDloMXYxaC0xeiBNMTcgOWgxdjFoLTF6IE0xOCA5aDF2MWgtMXogTTE5IDloMXYxaC0xeiBNMjIgOWgxdjFoLTF6IE0yOCA5aDF2MWgtMXogTTQgMTBoMXYxaC0xeiBNNSAxMGgxdjFoLTF6IE02IDEwaDF2MWgtMXogTTcgMTBoMXYxaC0xeiBNOCAxMGgxdjFoLTF6IE05IDEwaDF2MWgtMXogTTEwIDEwaDF2MWgtMXogTTEyIDEwaDF2MWgtMXogTTE0IDEwaDF2MWgtMXogTTE2IDEwaDF2MWgtMXogTTE4IDEwaDF2MWgtMXogTTIwIDEwaDF2MWgtMXogTTIyIDEwaDF2MWgtMXogTTIzIDEwaDF2MWgtMXogTTI0IDEwaDF2MWgtMXogTTI1IDEwaDF2MWgtMXogTTI2IDEwaDF2MWgtMXogTTI3IDEwaDF2MWgtMXogTTI4IDEwaDF2MWgtMXogTTEyIDExaDF2MWgtMXogTTEzIDExaDF2MWgtMXogTTE5IDExaDF2MWgtMXogTTIwIDExaDF2MWgtMXogTTQgMTJoMXYxaC0xeiBNNiAxMmgxdjFoLTF6IE03IDEyaDF2MWgtMXogTTggMTJoMXYxaC0xeiBNOSAxMmgxdjFoLTF6IE0xMCAxMmgxdjFoLTF6IE0xNiAxMmgxdjFoLTF6IE0xNyAxMmgxdjFoLTF6IE0xOCAxMmgxdjFoLTF6IE0xOSAxMmgxdjFoLTF6IE0yMCAxMmgxdjFoLTF6IE0yMiAxMmgxdjFoLTF6IE0yMyAxMmgxdjFoLTF6IE0yNCAxMmgxdjFoLTF6IE0yNSAxMmgxdjFoLTF6IE0yNiAxMmgxdjFoLTF6IE01IDEzaDF2MWgtMXogTTcgMTNoMXYxaC0xeiBNOSAxM2gxdjFoLTF6IE0xNSAxM2gxdjFoLTF6IE0yMCAxM2gxdjFoLTF6IE0yMyAxM2gxdjFoLTF6IE0yNSAxM2gxdjFoLTF6IE0yNiAxM2gxdjFoLTF6IE02IDE0aDF2MWgtMXogTTggMTRoMXYxaC0xeiBNOSAxNGgxdjFoLTF6IE0xMCAxNGgxdjFoLTF6IE0xMSAxNGgxdjFoLTF6IE0xMiAxNGgxdjFoLTF6IE0xNiAxNGgxdjFoLTF6IE0xOCAxNGgxdjFoLTF6IE0xOSAxNGgxdjFoLTF6IE0yMCAxNGgxdjFoLTF6IE0yMiAxNGgxdjFoLTF6IE0yNCAxNGgxdjFoLTF6IE0yNyAxNGgxdjFoLTF6IE0yOCAxNGgxdjFoLTF6IE00IDE1aDF2MWgtMXogTTUgMTVoMXYxaC0xeiBNNiAxNWgxdjFoLTF6IE04IDE1aDF2MWgtMXogTTkgMTVoMXYxaC0xeiBNMTQgMTVoMXYxaC0xeiBNMTggMTVoMXYxaC0xeiBNMTkgMTVoMXYxaC0xeiBNMjAgMTVoMXYxaC0xeiBNMjEgMTVoMXYxaC0xeiBNMjIgMTVoMXYxaC0xeiBNMjcgMTVoMXYxaC0xeiBNMjggMTVoMXYxaC0xeiBNNSAxNmgxdjFoLTF6IE03IDE2aDF2MWgtMXogTTggMTZoMXYxaC0xeiBNOSAxNmgxdjFoLTF6IE0xMCAxNmgxdjFoLTF6IE0xMiAxNmgxdjFoLTF6IE0xNyAxNmgxdjFoLTF6IE0xOCAxNmgxdjFoLTF6IE0yMSAxNmgxdjFoLTF6IE0yMiAxNmgxdjFoLTF6IE0yNCAxNmgxdjFoLTF6IE0yNSAxNmgxdjFoLTF6IE0yNiAxNmgxdjFoLTF6IE0yOCAxNmgxdjFoLTF6IE00IDE3aDF2MWgtMXogTTYgMTdoMXYxaC0xeiBNNyAxN2gxdjFoLTF6IE05IDE3aDF2MWgtMXogTTE0IDE3aDF2MWgtMXogTTE2IDE3aDF2MWgtMXogTTIwIDE3aDF2MWgtMXogTTIxIDE3aDF2MWgtMXogTTIzIDE3aDF2MWgtMXogTTI2IDE3aDF2MWgtMXogTTQgMThoMXYxaC0xeiBNNyAxOGgxdjFoLTF6IE0xMCAxOGgxdjFoLTF6IE0xMSAxOGgxdjFoLTF6IE0xMiAxOGgxdjFoLTF6IE0xOCAxOGgxdjFoLTF6IE0xOSAxOGgxdjFoLTF6IE0yMiAxOGgxdjFoLTF6IE0yMyAxOGgxdjFoLTF6IE0yNSAxOGgxdjFoLTF6IE0yNyAxOGgxdjFoLTF6IE0yOCAxOGgxdjFoLTF6IE00IDE5aDF2MWgtMXogTTggMTloMXYxaC0xeiBNMTEgMTloMXYxaC0xeiBNMTMgMTloMXYxaC0xeiBNMTQgMTloMXYxaC0xeiBNMTYgMTloMXYxaC0xeiBNMTkgMTloMXYxaC0xeiBNMjcgMTloMXYxaC0xeiBNMjggMTloMXYxaC0xeiBNNCAyMGgxdjFoLTF6IE02IDIwaDF2MWgtMXogTTcgMjBoMXYxaC0xeiBNOCAyMGgxdjFoLTF6IE05IDIwaDF2MWgtMXogTTEwIDIwaDF2MWgtMXogTTExIDIwaDF2MWgtMXogTTE2IDIwaDF2MWgtMXogTTE3IDIwaDF2MWgtMXogTTE4IDIwaDF2MWgtMXogTTE5IDIwaDF2MWgtMXogTTIwIDIwaDF2MWgtMXogTTIxIDIwaDF2MWgtMXogTTIyIDIwaDF2MWgtMXogTTIzIDIwaDF2MWgtMXogTTI0IDIwaDF2MWgtMXogTTI2IDIwaDF2MWgtMXogTTI3IDIwaDF2MWgtMXogTTEyIDIxaDF2MWgtMXogTTEzIDIxaDF2MWgtMXogTTE0IDIxaDF2MWgtMXogTTE4IDIxaDF2MWgtMXogTTE5IDIxaDF2MWgtMXogTTIwIDIxaDF2MWgtMXogTTI0IDIxaDF2MWgtMXogTTQgMjJoMXYxaC0xeiBNNSAyMmgxdjFoLTF6IE02IDIyaDF2MWgtMXogTTcgMjJoMXYxaC0xeiBNOCAyMmgxdjFoLTF6IE05IDIyaDF2MWgtMXogTTEwIDIyaDF2MWgtMXogTTE1IDIyaDF2MWgtMXogTTE2IDIyaDF2MWgtMXogTTE4IDIyaDF2MWgtMXogTTE5IDIyaDF2MWgtMXogTTIwIDIyaDF2MWgtMXogTTIyIDIyaDF2MWgtMXogTTI0IDIyaDF2MWgtMXogTTI1IDIyaDF2MWgtMXogTTI3IDIyaDF2MWgtMXogTTI4IDIyaDF2MWgtMXogTTQgMjNoMXYxaC0xeiBNMTAgMjNoMXYxaC0xeiBNMTIgMjNoMXYxaC0xeiBNMTQgMjNoMXYxaC0xeiBNMTUgMjNoMXYxaC0xeiBNMTggMjNoMXYxaC0xeiBNMjAgMjNoMXYxaC0xeiBNMjQgMjNoMXYxaC0xeiBNNCAyNGgxdjFoLTF6IE02IDI0aDF2MWgtMXogTTcgMjRoMXYxaC0xeiBNOCAyNGgxdjFoLTF6IE0xMCAyNGgxdjFoLTF6IE0xMiAyNGgxdjFoLTF6IE0xNSAyNGgxdjFoLTF6IE0xOSAyNGgxdjFoLTF6IE0yMCAyNGgxdjFoLTF6IE0yMSAyNGgxdjFoLTF6IE0yMiAyNGgxdjFoLTF6IE0yMyAyNGgxdjFoLTF6IE0yNCAyNGgxdjFoLTF6IE0yNSAyNGgxdjFoLTF6IE0yNiAyNGgxdjFoLTF6IE0yNyAyNGgxdjFoLTF6IE0yOCAyNGgxdjFoLTF6IE00IDI1aDF2MWgtMXogTTYgMjVoMXYxaC0xeiBNNyAyNWgxdjFoLTF6IE04IDI1aDF2MWgtMXogTTEwIDI1aDF2MWgtMXogTTEyIDI1aDF2MWgtMXogTTEzIDI1aDF2MWgtMXogTTE0IDI1aDF2MWgtMXogTTE2IDI1aDF2MWgtMXogTTE3IDI1aDF2MWgtMXogTTE5IDI1aDF2MWgtMXogTTIxIDI1aDF2MWgtMXogTTIyIDI1aDF2MWgtMXogTTI0IDI1aDF2MWgtMXogTTI2IDI1aDF2MWgtMXogTTI3IDI1aDF2MWgtMXogTTI4IDI1aDF2MWgtMXogTTQgMjZoMXYxaC0xeiBNNiAyNmgxdjFoLTF6IE03IDI2aDF2MWgtMXogTTggMjZoMXYxaC0xeiBNMTAgMjZoMXYxaC0xeiBNMTIgMjZoMXYxaC0xeiBNMTQgMjZoMXYxaC0xeiBNMTcgMjZoMXYxaC0xeiBNMTggMjZoMXYxaC0xeiBNMTkgMjZoMXYxaC0xeiBNMjAgMjZoMXYxaC0xeiBNMjEgMjZoMXYxaC0xeiBNMjMgMjZoMXYxaC0xeiBNMjYgMjZoMXYxaC0xeiBNMjggMjZoMXYxaC0xeiBNNCAyN2gxdjFoLTF6IE0xMCAyN2gxdjFoLTF6IE0xNiAyN2gxdjFoLTF6IE0xNyAyN2gxdjFoLTF6IE0xOSAyN2gxdjFoLTF6IE0yMCAyN2gxdjFoLTF6IE0yMSAyN2gxdjFoLTF6IE0yMiAyN2gxdjFoLTF6IE0yNCAyN2gxdjFoLTF6IE0yNSAyN2gxdjFoLTF6IE0yOCAyN2gxdjFoLTF6IE00IDI4aDF2MWgtMXogTTUgMjhoMXYxaC0xeiBNNiAyOGgxdjFoLTF6IE03IDI4aDF2MWgtMXogTTggMjhoMXYxaC0xeiBNOSAyOGgxdjFoLTF6IE0xMCAyOGgxdjFoLTF6IE0xMiAyOGgxdjFoLTF6IE0xMyAyOGgxdjFoLTF6IE0xNiAyOGgxdjFoLTF6IE0xOCAyOGgxdjFoLTF6IE0yMiAyOGgxdjFoLTF6IE0yNCAyOGgxdjFoLTF6IE0yNiAyOGgxdjFoLTF6IE0yNyAyOGgxdjFoLTF6IE0yOCAyOGgxdjFoLTF6Ii8+PC9zdmc+Cg==" width="198" height="198" alt="Email QR code for Alan Barth"><figcaption>Scan to email me</figcaption></figure>
+</div></article>
 
 </section>
 <aside id="presenter-notes" class="speaker-notes" aria-label="Presenter notes" hidden>
@@ -760,10 +786,10 @@ button:focus-visible, a:focus-visible {outline:3px solid var(--maroon);outline-o
 <section class="note-body" hidden><p class="notes-timing">4:30–6:00</p><h2>Explain why the foundation is shared</h2><ul><li>A designer should understand what happens to data. A developer should understand whose problem the product solves. Both need to evaluate AI output.</li><li>This diagram represents the curriculum model. Specialties still provide depth, while the core gives everyone a common way to discuss the product.</li><li>Connect to CTE: learners benefit when they can explain how their part of the work affects the whole result.</li></ul></section>
 <section class="note-body" hidden><p class="notes-timing">6:00–8:00</p><h2>Walk through the five artifacts</h2><ul><li>Introduction ends with a first published website. Product Thinking produces a brief. Systems produces a plan. Development turns that plan into a working product.</li><li>Agents and Automation adds workflows that take actions, beginning with no-code or low-code tools and progressing to integrations and agent frameworks.</li><li>Emphasize privacy in systems planning, testing in development, and human oversight in automation. Responsible use belongs in the actual work.</li></ul></section>
 <section class="note-body" hidden><p class="notes-timing">8:00–10:45</p><h2>Explain why industry pointed us toward product development</h2><ul><li>We originally had something like AI software development in mind. In conversations with industry, we kept coming back to a question that comes before the code. Why does this product need to exist?</li><li>Start with the product brief. Who has the problem? What would count as solving it? Those answers guide the systems plan, including what information the product needs.</li><li>When students build, they can test what they made against that original brief. Invite the audience to think about what happens when a student discovers they built exactly what they planned, but it solves the wrong problem.</li><li>Transition to the recipe tool. I ran into that first question myself when I looked at a subscription MTECH was paying for.</li></ul></section>
-<section class="note-body" hidden><p class="notes-timing">10:45–13:30</p><h2>Tell the recipe subscription story</h2><ul><li>I noticed we were paying for a subscription to manage recipes for catering. The team needed a way to keep track of recipes. I wondered if we could build that tool ourselves.</li><li>This seemed like a low-stakes place to try. I built our own recipe manager using the same tools we plan to teach in the program.</li><li>The result I care about is pretty simple. Our catering team has a way to manage its recipes, and the college saves money on the subscription.</li><li>Pause here so educators can think of a small recurring expense or task in their own program. That is one place a student might find a product idea worth exploring.</li></ul></section>
+<section class="note-body" hidden><p class="notes-timing">10:45–13:30</p><h2>Walk through the problem, the idea, and the solution</h2><ul><li>I saw a recurring charge for a recipe tool. In Product Thinking and Planning, students start by asking who needs a product and why. For me, that was the catering team. They needed to organize their recipes and find the right one when it was time to cook.</li><li>It felt like a low-stakes place to try building our own. That is where systems planning came in. What information belongs in a recipe? How would a staff member find it? Those questions turned the idea of replacing a subscription into a plan for a directory.</li><li>I built the recipe manager with the same tools we plan to teach in Software Development with AI. The result is something our catering team can use, and the college saves money on the subscription.</li><li>The same three questions travel well to a CTE classroom. Who has the problem? How could the tool work for them? How will we know the solution helped?</li></ul></section>
 <section class="note-body" hidden><p class="notes-timing">13:30–15:00</p><h2>Show that technical depth remains</h2><ul><li>Design focuses on research, prototypes, and product decisions. Web focuses on browser applications and the services behind them. iOS focuses on native mobile applications.</li><li>All students arrive with the common foundation. Each specialty adds 360 hours and a portfolio project.</li><li>Use portfolio work as an example of what a student could show an employer. Do not promise job placement or particular salaries.</li></ul></section>
 <section class="note-body" hidden><p class="notes-timing">15:00–17:00</p><h2>Make evidence of learning visible</h2><ul><li>The written objectives include critical evaluation, testing, presenting a project, and explaining responsible AI use.</li><li>Give a concrete question: “Show me a case where this might fail. What did you test, and what changed?”</li><li>In Web, the course descriptions explicitly call for students to critique, correct, test, and justify AI-generated code.</li><li>These are curriculum expectations and useful teaching prompts. Detailed assessment methods are still being developed.</li></ul></section>
-<section class="note-body" hidden><p class="notes-timing">17:00–18:00, then 2 minutes for questions</p><h2>Invite questions and share contact information</h2><ul><li>Thank the educators for their time and invite them to get in touch at abarth@mtec.edu.</li><li>Take questions with your contact information on screen. Leave it up as the room moves into the next session.</li></ul></section>
+<section class="note-body" hidden><p class="notes-timing">17:00–18:00, then 2 minutes for questions</p><h2>Invite educators to share a project idea</h2><ul><li>Think back to the catering subscription. Invite the room to name one small problem students could tackle in their own classroom, lab, or shop. Take one example if time allows.</li><li>Ask who would use that solution and how the students would know it helped. Invite educators to email you their ideas or examples at abarth@mtec.edu. The QR code opens the same email address.</li><li>Thank the group and leave your contact information on screen for the final two minutes of questions.</li></ul></section>
 </aside>
 <footer class="presentation-footer"><div class="progress-track"><span></span></div>
 <nav class="slide-dots" aria-label="Choose slide"><button type="button" aria-label="Go to slide 1"></button>
